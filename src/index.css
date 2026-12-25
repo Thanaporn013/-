@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Anuphan", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Anuphan", system-ui, -apple-system, sans-serif;
+  --color-blush-50: #fff7fa;
+  --color-blush-100: #ffeff5;
+  --color-blush-200: #fce0eb;
+  --color-blush-300: #f9b8d1;
+  --color-pink-accent: #e04f8b;
+  --color-pink-accent-hover: #c93b77;
+  --color-plum-900: #422132;
+  --color-plum-700: #6b4356;
+  --color-plum-500: #90687a;
+  --color-border-soft: #f0d7e2;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-blush-50);
+    color: var(--color-plum-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes gentle-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes float-idle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes victory-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-gentle-pop {
+  animation: gentle-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-shake {
+  animation: soft-shake 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-float-idle {
+  animation: float-idle 4.2s ease-in-out infinite;
+}
+
+.animate-victory-bounce {
+  animation: victory-bounce 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-pop,
+  .animate-soft-shake,
+  .animate-float-idle,
+  .animate-victory-bounce {
+    animation: none !important;
+  }
+}

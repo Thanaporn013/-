@@ -1,0 +1,6 @@
+{
+  "name": "Guessy · Number Guessing Game",
+  "description": "เกมทายตัวเลข 1–100 สไตล์ Cute & Minimal พร้อมคำใบ้ คะแนน และเอฟเฟกต์แอนิเมชัน เล่นได้ทั้งมือถือและคอมพิวเตอร์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
